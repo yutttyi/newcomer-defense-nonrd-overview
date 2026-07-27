@@ -1,0 +1,199 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>新人答辩自动化非研发速览</title><style>
+  :root{
+    --amber:#BA7517; --amber-mid:#EF9F27; --amber-light:#FAEEDA;
+    --green:#2f8f5b; --green-light:#e8f5ec;
+    --ink:#2b2b2b; --muted:#8a7a5c; --line:#EF9F27; --red:#c0492f;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#faf7f1; color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px; line-height:1.65;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:10; display:flex; gap:8px; align-items:center;
+    padding:10px 20px; background:var(--amber); color:#fff; flex-wrap:wrap;
+  }
+  .toolbar .t-title{font-weight:600; margin-right:auto; letter-spacing:.5px}
+  .toolbar button{
+    border:none; border-radius:8px; padding:6px 14px; cursor:pointer;
+    background:#fff; color:var(--amber); font-weight:600; font-size:13px;
+  }
+  .toolbar button.ghost{background:rgba(255,255,255,.18); color:#fff}
+  .toolbar .save{font-size:12px; opacity:.85}
+  .wrap{max-width:860px; margin:24px auto 60px; padding:0 20px}
+  .head{margin-bottom:20px}
+  .head h1{font-size:24px; margin:0 0 6px; font-weight:700; outline:none}
+  .head .sub{color:var(--muted); font-size:13px; outline:none}
+  .meta{
+    display:inline-flex; gap:6px; align-items:center; margin-top:10px;
+    background:var(--amber-light); border:1px solid var(--line);
+    border-radius:999px; padding:4px 12px; font-size:13px;
+  }
+  .meta b{color:var(--amber)}
+
+  .conclusion{
+    background:linear-gradient(135deg,#fff,#fff8ec); border:1px solid var(--line);
+    border-left:5px solid var(--amber); border-radius:14px; padding:16px 18px; margin-bottom:22px;
+  }
+  .conclusion p{margin:0; font-size:15px; outline:none; white-space:pre-wrap}
+
+  .sec-title{
+    display:flex; align-items:center; gap:10px; margin:26px 0 14px;
+  }
+  .sec-title .num{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    background:var(--amber); color:#fff; font-weight:700; font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .sec-title h2{margin:0; font-size:19px; font-weight:700; outline:none}
+
+  .auto-card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:14px 18px; margin-bottom:12px; box-shadow:0 1px 0 rgba(186,117,23,.08);
+  }
+  .auto-card h3{margin:0 0 10px; font-size:16px; font-weight:600; outline:none; color:var(--amber)}
+  .row{display:flex; gap:10px; margin:6px 0; align-items:flex-start}
+  .row .tag{
+    flex:0 0 auto; width:64px; font-size:12px; font-weight:700; text-align:center;
+    border-radius:6px; padding:3px 0; margin-top:2px;
+  }
+  .tag.old{background:#fbe9e6; color:var(--red)}
+  .tag.now{background:var(--green-light); color:var(--green)}
+  .tag.human{background:var(--amber-light); color:var(--amber)}
+  .row p{margin:0; flex:1; outline:none; white-space:pre-wrap}
+
+  table.eff{width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden; border:1px solid var(--line); margin-bottom:10px}
+  table.eff th, table.eff td{border:1px solid #f0e2c8; padding:10px 12px; vertical-align:top; text-align:left}
+  table.eff th{background:var(--amber); color:#fff; font-weight:600; font-size:13px; outline:none}
+  table.eff td{outline:none; white-space:pre-wrap}
+  table.eff td.dim{font-weight:600; color:var(--amber); background:#fffdf8; width:120px}
+  table.eff td.goal{color:var(--green); font-weight:600; width:150px}
+
+  .why{
+    background:var(--green-light); border:1px solid #bfe3cd; border-radius:14px;
+    padding:14px 18px; margin-top:12px;
+  }
+  .why h3{margin:0 0 8px; color:var(--green); font-size:15px; outline:none}
+  .why ul{margin:0; padding-left:20px}
+  .why li{margin:4px 0; outline:none; white-space:pre-wrap}
+
+  .boundary{
+    background:#fffdf8; border:1px dashed var(--amber); border-radius:14px;
+    padding:14px 18px; margin-top:22px;
+  }
+  .boundary h3{margin:0 0 8px; color:var(--amber); font-size:15px; outline:none}
+  .boundary p{margin:0 0 6px; outline:none; white-space:pre-wrap}
+  .boundary b{color:var(--red)}
+
+  [contenteditable]:focus{background:#fff8ec; border-radius:6px; box-shadow:0 0 0 2px var(--amber-mid)}
+  .ph:empty:before{content:attr(data-ph); color:#bbb}
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none}
+    .wrap{margin:0 auto}
+    .auto-card, table.eff, .conclusion, .why, .boundary{break-inside:avoid; box-shadow:none}
+  }
+</style></head><body><div class="wrap">
+      <h1 contenteditable="true" class="ph" data-ph="标题">新人答辩自动化 · 非研发速览</h1>
+      <div class="sub ph" contenteditable="true" data-ph="一句话说明">自动化方案-有效性阐述</div>
+      <div class="meta">给谁看：<span contenteditable="true" class="ph" data-ph="受众">业务 / leader / 导师 / 总监</span></div>
+
+      <div class="conclusion">
+        <p contenteditable="true" class="ph" data-ph="结论">自动化方案接管答辩流程里【名单识别、会议预约、材料催收、归档】，但关键决策仍由人确认——半自动，业务&amp;hr只需关注新人发展本身</p>
+      </div>
+
+      <!-- 第一部分：自动化体现在哪 -->
+      <div class="sec-title"><div class="num">1</div><h2 contenteditable="true" class="ph" data-ph="小标题">自动化体现在哪（4 个模块）</h2></div>
+
+      <div class="auto-card">
+        <h3 contenteditable="true" class="ph" data-ph="模块名">① 新人识别与智能提醒</h3>
+        <div class="row"><span class="tag old">原来</span><p contenteditable="true" class="ph" data-ph="痛点">HR 每月手工刷名单、群聊逐个通知</p></div>
+        <div class="row"><span class="tag now">现在</span><p contenteditable="true" class="ph" data-ph="自动化">每月 1 日系统自动扫描「新人发展答辩」统计，按转正周期识别待答辩新人（自动排除竞业 / 干部 / base海外），生成「待确认名单」草稿</p></div>
+        <div class="row"><span class="tag human">人确认</span><p contenteditable="true" class="ph" data-ph="人工节点">HR 确认名单后，系统正式群通知评委群 / 新人群 / HRBP。数据直接抓 HR 系统，看板不再手工维护。</p></div>
+      </div>
+
+      <div class="auto-card">
+        <h3 contenteditable="true" class="ph" data-ph="模块名">② 会议与会议室自动预约</h3>
+        <div class="row"><span class="tag old">原来</span><p contenteditable="true" class="ph" data-ph="痛点">邀约总监、约会议、订会议室靠人工逐一沟通</p></div>
+        <div class="row"><span class="tag now">现在</span><p contenteditable="true" class="ph" data-ph="自动化">leader / 导师确认邀约后，系统生成会议草稿，确认后自动建腾讯会议 + book 日历 + 订会议室 + 开录制</p></div>
+        <div class="row"><span class="tag human">人确认</span><p contenteditable="true" class="ph" data-ph="人工节点">相关人确认会议时间 / 草稿后才正式下单</p></div>
+      </div>
+
+      <div class="auto-card">
+        <h3 contenteditable="true" class="ph" data-ph="模块名">③ 材料收集与催收</h3>
+        <div class="row"><span class="tag old">原来</span><p contenteditable="true" class="ph" data-ph="痛点">模板靠人工发、提前 2 天提醒与审核节点易忘、材料同步靠人催</p></div>
+        <div class="row"><span class="tag now">现在</span><p contenteditable="true" class="ph" data-ph="自动化">自动下发述职模板 → 会议前 2 天自动提醒新人提交 + 导师审核 → 定稿自动同步 leader / 总监 → 过期未交自动催办（抄送 导师 / HR）</p></div>
+        <div class="row"><span class="tag human">人确认</span><p contenteditable="true" class="ph" data-ph="人工节点">导师审核材料定稿</p></div>
+      </div>
+
+      <div class="auto-card">
+        <h3 contenteditable="true" class="ph" data-ph="模块名">④ 自动归档</h3>
+        <div class="row"><span class="tag old">原来</span><p contenteditable="true" class="ph" data-ph="痛点">录屏 + PPT 散落、无统一入口、看板「是否完成」靠人回写</p></div>
+        <div class="row"><span class="tag now">现在</span><p contenteditable="true" class="ph" data-ph="自动化">答辩后系统自动建归档页，上传统一微盘（目录自动生成），无权限自动转兜底人，回写看板「已归档」</p></div>
+        <div class="row"><span class="tag human">人确认</span><p contenteditable="true" class="ph" data-ph="人工节点">新人 / 兜底人确认上传完成</p></div>
+      </div>
+
+      <!-- 第二部分：方案有效性 -->
+      <div class="sec-title"><div class="num">2</div><h2 contenteditable="true" class="ph" data-ph="小标题">方案有效性（对照痛点 + 量化验收）</h2></div>
+
+      <table class="eff">
+        <thead>
+          <tr>
+            <th contenteditable="true" class="ph" data-ph="维度">维度</th>
+            <th contenteditable="true" class="ph" data-ph="过去">过去痛点</th>
+            <th contenteditable="true" class="ph" data-ph="现在">现在自动化</th>
+            <th contenteditable="true" class="ph" data-ph="目标">验收目标</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim ph" contenteditable="true" data-ph="维度">名单识别</td>
+            <td contenteditable="true" class="ph" data-ph="过去">手工统计</td>
+            <td contenteditable="true" class="ph" data-ph="现在">FR-01 自动识别，抓 HR 系统</td>
+            <td class="goal ph" contenteditable="true" data-ph="目标">识别准确率 ≥ 95%</td>
+          </tr>
+          <tr>
+            <td class="dim ph" contenteditable="true" data-ph="维度">多方协调</td>
+            <td contenteditable="true" class="ph" data-ph="过去">邀约总监 / 约会议靠人工沟通</td>
+            <td contenteditable="true" class="ph" data-ph="现在">FR-02 自动预约 + 例会 20min 嵌入</td>
+            <td class="goal ph" contenteditable="true" data-ph="目标">会议预约成功率 ≥ 90%</td>
+          </tr>
+          <tr>
+            <td class="dim ph" contenteditable="true" data-ph="维度">材料催收</td>
+            <td contenteditable="true" class="ph" data-ph="过去">提前 2 天节点易忘、靠人催</td>
+            <td contenteditable="true" class="ph" data-ph="现在">FR-03 自动提醒 + 催办</td>
+            <td class="goal ph" contenteditable="true" data-ph="目标">按时提交率较现状提升 ≥ 30%</td>
+          </tr>
+          <tr>
+            <td class="dim ph" contenteditable="true" data-ph="维度">归档闭环</td>
+            <td contenteditable="true" class="ph" data-ph="过去">分散难追溯、回写靠人</td>
+            <td contenteditable="true" class="ph" data-ph="现在">FR-04 自动归档 + 回写看板</td>
+            <td class="goal ph" contenteditable="true" data-ph="目标">归档闭环率 100%</td>
+          </tr>
+          <tr>
+            <td class="dim ph" contenteditable="true" data-ph="维度">通知触达</td>
+            <td contenteditable="true" class="ph" data-ph="过去">群通知易漏</td>
+            <td contenteditable="true" class="ph" data-ph="现在">模板化群通知，分组 @</td>
+            <td class="goal ph" contenteditable="true" data-ph="目标">提醒触达率 100%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="why">
+        <h3 contenteditable="true" class="ph" data-ph="为什么有效">为什么有效（不止数字）</h3>
+        <ul>
+          <li contenteditable="true" class="ph" data-ph="点1">释放精力：HR / Leader / 导师从协调转到答辩质量与新人发展本身。</li>
+          <li contenteditable="true" class="ph" data-ph="点2">可追溯：关键确认 / 审核 / 归档留痕，便于复盘。</li>
+          <li contenteditable="true" class="ph" data-ph="点3">闭环可验证：状态机 待识别 → 待确认 → 已通知 → 已邀约 → 材料收集中 → 已答辩 → 已归档。</li>
+          <li contenteditable="true" class="ph" data-ph="点4">信息隔离：导师仅见本人带教新人，不越权。</li>
+        </ul>
+      </div>
+
+      <!-- 半自动边界 -->
+      <div class="boundary">
+        <h3 contenteditable="true" class="ph" data-ph="边界标题">半自动边界：系统不做啥（避免误会）</h3>
+        <p contenteditable="true" class="ph" data-ph="说明">系统只做「触发提醒、生成草稿 / 待办、采集汇总」；以下<b>必须人确认</b>才推进，不做无人值守全自动决策：</p>
+        <p contenteditable="true" class="ph" data-ph="4节点">① 确认名单　② 确认邀约　③ 审核材料　④ 确认归档</p>
+      </div>
+    </div></body></html>
